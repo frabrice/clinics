@@ -1,0 +1,157 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html { scroll-behavior: smooth; }
+
+  body {
+    @apply bg-cream text-forest-900 font-sans antialiased;
+    background-color: #F9F5EE;
+  }
+
+  h1, h2, h3 { @apply font-serif; }
+
+  ::selection {
+    background: rgba(212, 148, 31, 0.25);
+    color: #0B2419;
+  }
+}
+
+@layer components {
+
+  /* ── Buttons ─────────────────────────────────────────────────── */
+  .btn-forest {
+    @apply inline-flex items-center gap-2.5 px-7 py-3.5 bg-forest-800 text-cream-50 text-sm font-medium tracking-wide
+           rounded-none border border-forest-800
+           hover:bg-forest-900 transition-all duration-200;
+  }
+  .btn-gold {
+    @apply inline-flex items-center gap-2.5 px-7 py-3.5 bg-gold-400 text-forest-900 text-sm font-semibold tracking-wide
+           rounded-none border border-gold-400
+           hover:bg-gold-500 hover:border-gold-500 transition-all duration-200;
+  }
+  .btn-ghost {
+    @apply inline-flex items-center gap-2.5 px-7 py-3.5 bg-transparent text-cream-50 text-sm font-medium tracking-wide
+           rounded-none border border-cream-200/40
+           hover:bg-cream-50/10 transition-all duration-200;
+  }
+  .btn-outline-forest {
+    @apply inline-flex items-center gap-2.5 px-7 py-3.5 bg-transparent text-forest-800 text-sm font-medium tracking-wide
+           rounded-none border border-forest-800
+           hover:bg-forest-800 hover:text-cream-50 transition-all duration-200;
+  }
+  .btn-outline-gold {
+    @apply inline-flex items-center gap-2.5 px-7 py-3.5 bg-transparent text-gold-500 text-sm font-medium tracking-wide
+           rounded-none border border-gold-400
+           hover:bg-gold-400 hover:text-forest-900 transition-all duration-200;
+  }
+
+  /* ── Layout ──────────────────────────────────────────────────── */
+  .container-pad { @apply max-w-7xl mx-auto px-5 sm:px-8 lg:px-12; }
+  .section-pad   { @apply py-20 md:py-28 lg:py-32; }
+
+  /* ── Cards ───────────────────────────────────────────────────── */
+  .card-white {
+    @apply bg-white border border-cream-300 shadow-card
+           hover:shadow-card-lg transition-shadow duration-300;
+  }
+  .card-cream {
+    @apply bg-cream border border-cream-300 shadow-card
+           hover:shadow-card-lg transition-shadow duration-300;
+  }
+  .card-forest {
+    @apply bg-forest-800 border border-forest-700 text-cream-50;
+  }
+
+  /* ── Form fields ─────────────────────────────────────────────── */
+  .field {
+    @apply w-full px-4 py-3.5 bg-white border border-cream-300 text-forest-900 text-sm
+           placeholder-forest-400/50 font-sans
+           focus:outline-none focus:border-gold-400 focus:ring-2 focus:ring-gold-300/30
+           transition-all duration-150;
+  }
+
+  /* ── Labels ──────────────────────────────────────────────────── */
+  .eyebrow {
+    @apply inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.18em] text-gold-500;
+  }
+  .section-num {
+    @apply font-display text-[6rem] md:text-[8rem] font-light leading-none text-forest-100 select-none;
+  }
+
+  /* ── Gold rule ───────────────────────────────────────────────── */
+  .gold-rule {
+    @apply block w-12 h-px bg-gold-400 my-4;
+  }
+
+  /* ── Badge ───────────────────────────────────────────────────── */
+  .pill {
+    @apply inline-flex items-center gap-1.5 px-3 py-1 text-xs font-medium uppercase tracking-wide;
+  }
+
+  /* ── Image overlay ───────────────────────────────────────────── */
+  .img-overlay-forest {
+    background: linear-gradient(to bottom, rgba(11,36,25,0.15) 0%, rgba(11,36,25,0.65) 100%);
+  }
+  .img-overlay-left {
+    background: linear-gradient(to right, rgba(11,36,25,0.88) 38%, rgba(11,36,25,0.4) 70%, transparent 100%);
+  }
+}
+
+@layer utilities {
+  /* Text gradient */
+  .text-gradient-gold {
+    background: linear-gradient(135deg, #D4941F 0%, #E3AC3A 60%, #ECC460 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  /* Grain texture overlay */
+  .grain-overlay::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.035'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 1;
+  }
+
+  /* Heartbeat SVG */
+  .heartbeat-line {
+    stroke-dasharray: 300;
+    stroke-dashoffset: 300;
+    animation: drawLine 2.2s ease-in-out infinite;
+  }
+  @keyframes drawLine {
+    0%   { stroke-dashoffset: 300; opacity: 0.4; }
+    50%  { stroke-dashoffset: 0;   opacity: 1; }
+    100% { stroke-dashoffset: -300; opacity: 0.4; }
+  }
+
+  /* Hover lift */
+  .hover-lift {
+    @apply transition-transform duration-300;
+  }
+  .hover-lift:hover { transform: translateY(-4px); }
+
+  /* Image zoom container */
+  .img-zoom { @apply overflow-hidden; }
+  .img-zoom img { @apply transition-transform duration-700 ease-out; }
+  .img-zoom:hover img { transform: scale(1.06); }
+
+  /* Line clamp */
+  .line-clamp-2 {
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+  .line-clamp-3 {
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+}
